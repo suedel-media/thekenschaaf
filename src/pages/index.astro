@@ -38,6 +38,7 @@ const data = base.map(h => ({ ...h, ...(infos[h.id] || {}) }));
       <h1>Dein kölsches Navigationssystem.</h1>
       <p class="sub">Such dir Brauhäuser aus, bring sie in Reihenfolge und nimm die Route mit aufs Handy. Wer zuerst plant, trinkt später entspannter.</p>
       <a class="btn pri big" href="#karte">Tour planen</a>
+      <p class="counter" id="counter" hidden><span class="dot"></span><b id="cnt-all">0</b> <span id="cnt-word">Touren</span> bisher geplant<span id="cnt-today"></span></p>
     </div>
   </section>
 
@@ -72,7 +73,6 @@ const data = base.map(h => ({ ...h, ...(infos[h.id] || {}) }));
       <ol id="tl"></ol>
       <div class="row">
         <a class="btn pri" id="go" target="_blank" rel="noopener" aria-disabled="true">Route in Google Maps</a>
-        <button id="cheers">Anstoßen</button>
         <button id="clear">Tour leeren</button>
       </div>
     </aside>
@@ -108,6 +108,14 @@ const data = base.map(h => ({ ...h, ...(infos[h.id] || {}) }));
     <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#e9dcc0"/><circle cx="100" cy="100" r="84" fill="none" stroke="#c9b88f" stroke-width="3"/><g class="tally"></g></svg>
     <span id="cnt">0 Stopps</span>
     <a class="btn pri" id="go2" target="_blank" rel="noopener" aria-disabled="true">Route<span class="long"> in Google Maps</span></a>
+  </div>
+
+  <div class="prostfull" id="prostfull" aria-hidden="true">
+    <div class="pf-in">
+      <div class="pf-gl"><span class="pfg pf-l" id="pf-l"></span><span class="pfg pf-r" id="pf-r"></span><span class="pf-b"><i style="--dx:-90px;--dy:-120px"></i><i style="--dx:-50px;--dy:-160px"></i><i style="--dx:-10px;--dy:-130px"></i><i style="--dx:30px;--dy:-170px"></i><i style="--dx:70px;--dy:-125px"></i><i style="--dx:100px;--dy:-150px"></i><i style="--dx:-70px;--dy:-80px"></i><i style="--dx:60px;--dy:-90px"></i></span></div>
+      <p class="pf-t">Prost!</p>
+      <p class="pf-s">Viel Spaß auf deiner Tour. Trink zwischendurch Wasser.</p>
+    </div>
   </div>
 
   <script id="data" type="application/json" is:inline set:html={JSON.stringify(data)}></script>

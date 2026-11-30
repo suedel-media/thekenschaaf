@@ -202,5 +202,47 @@ document.addEventListener('click', e => {
   else if (b.dataset.f) { filter = b.dataset.f; $$('[data-f]').forEach(x => x.classList.toggle('on', x === b)); applyFilter(); }
 });
 $('#clear').onclick = () => { tour = []; render(); };
-$('#cheers').onclick = () => { tour.slice(1).forEach((id, i) => setTimeout(() => clink(tour[i], id), i * 900)); };
+
+// Zähler: wie oft wurde eine Tour geplant (anonym, nur eine Zahl)
+const API = '/api/zaehler.php';
+function showCount(d) {
+  if (!d || !d.routes) return;
+  $('#counter').hidden = false;
+  $('#cnt-all').textContent = d.routes.toLocaleString('de-DE');
+  $('#cnt-word').textContent = d.routes === 1 ? 'Tour' : 'Touren';
+  $('#cnt-today').textContent = d.heute > 0 ? ' · heute ' + d.heute : '';
+}
+fetch(API, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(showCount).catch(() => {});
+function countRoute() {
+  try {
+    const key = tour.join(',');
+    const seen = JSON.parse(sessionStorage.getItem('counted') || '[]');
+    if (seen.includes(key)) return;
+    seen.push(key);
+    sessionStorage.setItem('counted', JSON.stringify(seen));
+  } catch {}
+  fetch(API, { method: 'POST', headers: { 'X-Requested-With': 'thekenschaaf' }, keepalive: true }).then(r => (r.ok ? r.json() : null)).then(showCount).catch(() => {});
+}
+
+// Prost-Moment beim Öffnen der Route, bildschirmfüllend
+const pf = $('#prostfull');
+$('#pf-l').innerHTML = GLASS;
+$('#pf-r').innerHTML = GLASS;
+let navigating = false;
+pf.addEventListener('click', () => { if (!navigating) pf.classList.remove('show'); });
+[$('#go'), $('#go2')].forEach(a => a.addEventListener('click', e => {
+  if (a.getAttribute('aria-disabled') === 'true' || !a.href) return;
+  countRoute();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  pf.classList.add('show');
+  if (matchMedia('(pointer: coarse)').matches) {
+    // Auf dem Handy: kurz Prost zeigen, dann die Karten-App öffnen
+    e.preventDefault();
+    navigating = true;
+    const href = a.href;
+    setTimeout(() => { navigating = false; pf.classList.remove('show'); location.assign(href); }, 1500);
+  } else {
+    setTimeout(() => pf.classList.remove('show'), 1800);
+  }
+}));
 render();
