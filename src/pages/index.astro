@@ -56,6 +56,7 @@ const data = base.map(h => ({ ...h, ...(infos[h.id] || {}) }));
       <button data-f="all" class="on">Alle</button>
       <button data-f="b">Brauhäuser</button>
       <button data-f="k">Kölsch-Kneipen</button>
+      <button data-f="a">Ausflug ins Grüne</button>
     </div>
     <div id="map" aria-label="Karte der Brauhäuser"></div>
     <p class="maperr" id="maperr" hidden></p>
@@ -91,7 +92,7 @@ const data = base.map(h => ({ ...h, ...(infos[h.id] || {}) }));
             </div>
             <div class="det" hidden>
               <p>{h.info}</p>
-              <p>{h.adresse}, Köln<br>{h.zeiten ? h.zeiten : <>Aktuelle Öffnungszeiten: <a href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(h.name + ', ' + h.adresse + ', Köln')} target="_blank" rel="noopener">in Google Maps ansehen</a></>}</p>
+              <p>{h.adresse}, {h.ort || 'Köln'}<br>{h.zeiten ? h.zeiten : <>Aktuelle Öffnungszeiten: <a href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(h.name + ', ' + h.adresse + ', ' + (h.ort || 'Köln'))} target="_blank" rel="noopener">in Google Maps ansehen</a></>}</p>
               {h.web && <p><a href={h.web} rel="noopener" target="_blank">Website</a></p>}
             </div>
           </div>

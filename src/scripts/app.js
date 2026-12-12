@@ -141,7 +141,7 @@ function drawTally(n) {
 }
 
 const enc = encodeURIComponent;
-const q = id => by[id].name + ', ' + by[id].adresse + ', Köln';
+const q = id => by[id].name + ', ' + by[id].adresse + ', ' + (by[id].ort || 'Köln');
 
 function render() {
   data.forEach(h => {

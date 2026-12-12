@@ -250,5 +250,19 @@
   "zeiten": null,
   "lat": 50.948791,
   "lng": 6.956675
+ },
+ {
+  "id": "zunft-bielstein",
+  "name": "Zunft Brauerei (Erzquell)",
+  "kat": "a",
+  "marke": "Zunft Kölsch",
+  "adresse": "Bielsteiner Straße 108",
+  "ort": "Wiehl-Bielstein",
+  "info": "Hier kommt das Zunft Kölsch her: die Erzquell Brauerei in Bielstein, rund 50 Kilometer östlich von Köln im Bergischen Land. Es gibt Brauereiführungen mit Verkostung (nach Anmeldung) und den Bierweg, eine Wanderung mit Bierhöhlen unterwegs. Perfekt als Ausflug, wenn die Stadt mal Pause hat.",
+  "web": "https://www.erzquell.de/zunft-koelsch/",
+  "zeiten": null,
+  "lat": null,
+  "lng": null,
+  "ausflug": true
  }
 ]

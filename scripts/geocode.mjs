@@ -15,6 +15,7 @@ async function find(q) {
 }
 let ok = 0, miss = 0;
 for (const h of d) {
+  if (h.ausflug) continue; // Ausflugsziele außerhalb von Köln bleiben ohne Marker
   // vorhandene Koordinaten außerhalb von Köln werden neu geholt
   if (h.lat != null && h.lat > 50.8 && h.lat < 51.1 && h.lng > 6.8 && h.lng < 7.15) continue;
   h.lat = null; h.lng = null;
