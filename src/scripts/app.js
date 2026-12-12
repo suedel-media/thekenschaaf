@@ -85,7 +85,7 @@ if (params.has('debug')) {
 }
 map.on('load', () => {
   map.addSource('route', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'LineString', coordinates: [] } } });
-  map.addLayer({ id: 'route', type: 'line', source: 'route', paint: { 'line-color': '#ff3b53', 'line-width': 4, 'line-dasharray': [2, 1.5] } });
+  map.addLayer({ id: 'route', type: 'line', source: 'route', paint: { 'line-color': '#f0a830', 'line-width': 4, 'line-dasharray': [2, 1.5] } });
   render();
 });
 

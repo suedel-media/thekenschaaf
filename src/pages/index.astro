@@ -24,9 +24,10 @@ const data = base.map(h => ({ ...h, ...(infos[h.id] || {}) }));
   <Bg />
   <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
     <div>
-      <h2 id="gt">Bist du schon 18?</h2>
-      <p id="gp">Diese Seite dreht sich um Bier. Bitte bestätige dein Alter, bevor du weitermachst.</p>
-      <div class="row" id="gb"><button class="pri" id="yes">Ja, ich bin 18 oder älter</button><button id="no">Nein</button></div>
+      <Logo />
+      <h2 id="gt">Kölsch gibt’s ab 18. Bist du dabei?</h2>
+      <p id="gp">Hier dreht sich alles um Brauhäuser und Bier. Kurz dein Alter bestätigen, dann geht’s los.</p>
+      <div class="row" id="gb"><button class="pri" id="yes">Ja, ich bin 18+</button><button id="no">Nein</button></div>
     </div>
   </div>
 
@@ -34,11 +35,13 @@ const data = base.map(h => ({ ...h, ...(infos[h.id] || {}) }));
 
   <section class="hero">
     <div class="heroin">
-      <p class="eyebrow">thekenschaaf.</p>
+      <div><p class="eyebrow">thekenschaaf.</p>
       <h1>Dein kölsches Navigationssystem.</h1>
-      <p class="sub">Such dir Brauhäuser aus, bring sie in Reihenfolge und nimm die Route mit aufs Handy. Wer zuerst plant, trinkt später entspannter.</p>
+      <p class="sub">Such dir Brauhäuser aus, bring sie in Reihenfolge und nimm die Route mit aufs Handy. Gute Runde, kurze Wege, Heimweg inklusive.</p>
       <a class="btn pri big" href="#karte">Tour planen</a>
-      <p class="counter" id="counter" hidden><span class="dot"></span><b id="cnt-all">0</b> <span id="cnt-word">Touren</span> bisher geplant<span id="cnt-today"></span></p>
+      <p class="who">Für Freundesrunden, Kollegen, Familie und Stadtbesucher</p>
+      <p class="counter" id="counter" hidden><span class="dot"></span><b id="cnt-all">0</b> <span id="cnt-word">Touren</span> bisher geplant<span id="cnt-today"></span></p></div>
+      <div class="heroart" aria-hidden="true"><Logo /></div>
     </div>
   </section>
 
