@@ -88,7 +88,7 @@ const data = base.map(h => ({ ...h, ...(infos[h.id] || {}) }));
             </div>
             <div class="det" hidden>
               <p>{h.info}</p>
-              <p>{h.adresse}, Köln<br>{h.zeiten ?? (h.web ? 'Aktuelle Öffnungszeiten stehen auf der Website des Hauses.' : 'Öffnungszeiten werden noch geprüft.')}</p>
+              <p>{h.adresse}, Köln<br>{h.zeiten ? h.zeiten : <>Aktuelle Öffnungszeiten: <a href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(h.name + ', ' + h.adresse + ', Köln')} target="_blank" rel="noopener">in Google Maps ansehen</a></>}</p>
               {h.web && <p><a href={h.web} rel="noopener" target="_blank">Website</a></p>}
             </div>
           </div>

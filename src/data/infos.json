@@ -7,6 +7,16 @@
     "web": "https://gaffelamdom.de",
     "info": "Direkt gegenüber vom Dom, Eingang Trankgasse. Spiele des 1. FC Köln laufen live, und es gibt ein kölsches Frühstück."
   },
-  "paeffgen": { "zeiten": null },
-  "ohne-namen": { "zeiten": null }
+  "paeffgen": {
+    "zeiten": null
+  },
+  "ohne-namen": {
+    "zeiten": null
+  },
+  "peters": {
+    "web": "http://www.peters-brauhaus.de"
+  },
+  "malzmuehle": {
+    "web": "https://brauereizurmalzmuehle.de/"
+  }
 }
