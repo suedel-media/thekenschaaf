@@ -51,18 +51,20 @@ const data = base.map(h => ({ ...h, ...(infos[h.id] || {}) }));
     <div class="step reveal" style="transition-delay:.24s"><b class="num">03</b><h3>Losgehen</h3><p>Öffne die Route in Google Maps und folge dem Fußweg von Stopp zu Stopp.</p></div>
   </section>
 
-  <section id="karte" class="mapfull">
-    <div class="chips" role="group" aria-label="Filter">
+  <section id="karte">
+    <div class="chips wrap" role="group" aria-label="Filter">
       <button data-f="all" class="on">Alle</button>
       <button data-f="b">Brauhäuser</button>
       <button data-f="k">Kölsch-Kneipen</button>
       <button data-f="a">Ausflug ins Grüne</button>
     </div>
+    <div class="mapfull">
     <div id="map" aria-label="Karte der Brauhäuser"></div>
     {data.filter(h => h.ausflug).map(h => (
       <button class="edge" data-go={h.id} data-kat={h.kat} aria-label={`Ausflug: ${h.name}, in der Liste anzeigen`}><span>{h.name}<small>Ausflug · ca. 50 km Richtung Osten</small></span><b aria-hidden="true">→</b></button>
     ))}
     <p class="maperr" id="maperr" hidden></p>
+    </div>
   </section>
 
   <section class="work wrap">

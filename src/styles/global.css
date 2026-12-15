@@ -57,7 +57,8 @@ button:focus-visible,.btn:focus-visible,.glass:focus-visible{outline:2px solid v
 #map{position:absolute;inset:0}
 #map .maplibregl-canvas-container{height:100%;width:100%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%)}
 .maperr{position:absolute;left:18px;bottom:16px;z-index:5;max-width:60ch;font-size:.85rem;color:var(--dim)}
-.chips{position:absolute;z-index:5;top:52px;left:18px}
+.chips{padding-top:0;padding-bottom:14px}
+#karte{scroll-margin-top:0}
 .maplibregl-ctrl-top-right{margin-top:52px}
 .maplibregl-ctrl-group{background:rgba(28,19,14,.85)!important;border:1px solid var(--line)}
 .maplibregl-ctrl-group button+button{border-top:1px solid var(--line)}
@@ -143,7 +144,6 @@ html,body{overflow-x:clip}
  .top{padding-left:14px;padding-right:14px}
  .hero{padding:96px 14px 40px;min-height:84vh}
  .steps{padding:20px 14px 60px}
- .chips{left:12px;right:70px}
  .chips button{min-height:38px;padding:6px 14px;font-size:.88rem}
  .tourcard,.listcol{flex:1 1 100%}
  .tourcard{padding:18px}
@@ -209,3 +209,4 @@ html,body{overflow-x:clip}
 @keyframes nudge{50%{transform:translateX(4px)}}
 @media(prefers-reduced-motion:reduce){.edge b{animation:none}}
 @media(max-width:600px){.edge{top:auto;bottom:34px;transform:none;font-size:.82rem}}
+@media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}}

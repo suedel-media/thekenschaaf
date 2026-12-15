@@ -34,7 +34,7 @@ const params = new URLSearchParams(location.search);
 const stil = params.get('stil');
 const OSM = { version: 8, sources: { o: { type: 'raster', tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], tileSize: 256, maxzoom: 19, attribution: '© OpenStreetMap-Mitwirkende' } }, layers: [{ id: 'o', type: 'raster', source: 'o' }] };
 const mapStyle = stil === 'osm' ? OSM : ['liberty', 'bright', 'positron', 'dark', 'fiord'].includes(stil) ? 'https://tiles.openfreemap.org/styles/' + stil : STYLE;
-const map = new maplibregl.Map({ container: 'map', style: mapStyle, center: CENTER, zoom: 13.5, attributionControl: { compact: true } });
+const map = new maplibregl.Map({ container: 'map', style: mapStyle, center: CENTER, zoom: 13.5, attributionControl: { compact: true }, cooperativeGestures: matchMedia('(pointer:coarse)').matches, locale: { 'CooperativeGesturesHandler.TouchPane': 'Mit zwei Fingern die Karte bewegen', 'CooperativeGesturesHandler.WindowsHelpText': 'Strg + Scrollen zum Zoomen', 'CooperativeGesturesHandler.MacHelpText': '⌘ + Scrollen zum Zoomen', 'CooperativeGesturesHandler.MobileHelpText': 'Mit zwei Fingern die Karte bewegen' } });
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 map.on('error', e => {
   const m = (e && e.error && e.error.message) || String(e);
