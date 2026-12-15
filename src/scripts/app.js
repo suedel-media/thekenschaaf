@@ -184,6 +184,7 @@ function render() {
 
 function applyFilter() {
   $$('.item').forEach(i => { i.hidden = !(filter === 'all' || i.dataset.kat === filter); });
+  $$('.edge').forEach(e => { e.hidden = !(filter === 'all' || e.dataset.kat === filter); });
   data.forEach(h => { if (h.el) h.el.style.display = (filter === 'all' || h.kat === filter) ? '' : 'none'; });
 }
 
@@ -198,6 +199,14 @@ document.addEventListener('click', e => {
   if (!b) return;
   if (b.dataset.add) { popup.remove(); toggle(b.dataset.add); }
   else if (b.dataset.r) toggle(b.dataset.r);
+  else if (b.dataset.go) {
+    const it = document.querySelector('.item[data-id="' + b.dataset.go + '"]');
+    if (it) {
+      it.hidden = false;
+      const x = it.querySelector('.expand'); x.setAttribute('aria-expanded', 'true'); it.querySelector('.det').hidden = false;
+      it.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
   else if (b.dataset.m) mv(+b.dataset.m, +b.dataset.d);
   else if (b.dataset.f) { filter = b.dataset.f; $$('[data-f]').forEach(x => x.classList.toggle('on', x === b)); applyFilter(); }
 });

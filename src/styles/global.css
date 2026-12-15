@@ -199,3 +199,13 @@ html,body{overflow-x:clip}
 #gate .logo{width:96px;height:96px;margin:0 auto 14px;display:block;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))}
 #gate{background:radial-gradient(60vmax 60vmax at 50% 30%,#4a2c17,#1c130e 70%)}
 @media(max-width:600px){.hero h1{max-width:none;font-size:clamp(1.7rem,8.4vw,2.4rem);overflow-wrap:normal;hyphens:none}}
+
+/* Ausflugsziel am Kartenrand */
+.edge{position:absolute;z-index:5;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-radius:999px 0 0 999px;border:1px solid var(--line);border-right:0;background:rgba(28,19,14,.88);backdrop-filter:blur(10px);color:var(--text);font-family:inherit;font-weight:700;font-size:.9rem;line-height:1.2;cursor:pointer;text-align:left;max-width:min(78vw,300px)}
+.edge[hidden]{display:none}
+.edge small{display:block;font-weight:600;font-size:.74rem;color:var(--dim);margin-top:2px}
+.edge b{color:var(--amb);font-size:1.3rem;animation:nudge 1.8s ease-in-out infinite}
+.edge:hover{border-color:var(--amb)}
+@keyframes nudge{50%{transform:translateX(4px)}}
+@media(prefers-reduced-motion:reduce){.edge b{animation:none}}
+@media(max-width:600px){.edge{top:auto;bottom:34px;transform:none;font-size:.82rem}}
