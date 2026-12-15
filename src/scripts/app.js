@@ -174,7 +174,7 @@ function render() {
   const links = [$('#go'), $('#go2')];
   if (tour.length > 1) {
     const s = tour.map(q);
-    const href = 'https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=' + enc(s[0]) + '&destination=' + enc(s[s.length - 1]) +
+    const href = 'https://www.google.com/maps/dir/?api=1&travelmode=' + (tour.some(id => by[id].ausflug) ? 'driving' : 'walking') + '&origin=' + enc(s[0]) + '&destination=' + enc(s[s.length - 1]) +
       (s.length > 2 ? '&waypoints=' + s.slice(1, -1).map(enc).join('%7C') : '');
     links.forEach(a => { a.href = href; a.removeAttribute('aria-disabled'); });
   } else {
