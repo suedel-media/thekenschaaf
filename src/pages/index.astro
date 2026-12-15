@@ -61,8 +61,9 @@ const data = base.map(h => ({ ...h, ...(infos[h.id] || {}) }));
     <div class="mapfull">
     <div id="map" aria-label="Karte der Brauhäuser"></div>
     {data.filter(h => h.ausflug).map(h => (
-      <button class="edge" data-go={h.id} data-kat={h.kat} aria-label={`Ausflug: ${h.name}, in der Liste anzeigen`}><span>{h.name}<small>Ausflug · ca. 50 km Richtung Osten</small></span><b aria-hidden="true">→</b></button>
+      <button class="edge" data-go={h.id} data-kat={h.kat} aria-label={`Ausflug: ${h.name}, auf der Karte zeigen`}><span>{h.name}<small>Ausflug · ca. 50 km Richtung Osten</small></span><b aria-hidden="true">→</b></button>
     ))}
+    <button class="backk btn" hidden>← Zurück nach Köln</button>
     <p class="maperr" id="maperr" hidden></p>
     </div>
   </section>

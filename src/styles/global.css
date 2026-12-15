@@ -210,3 +210,4 @@ html,body{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){.edge b{animation:none}}
 @media(max-width:600px){.edge{top:auto;bottom:34px;transform:none;font-size:.82rem}}
 @media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}}
+.backk{position:absolute;z-index:5;left:18px;bottom:18px}.backk[hidden]{display:none}

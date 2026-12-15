@@ -51,7 +51,7 @@ const bounds = new maplibregl.LngLatBounds();
 let placed = 0;
 
 data.forEach(h => {
-  if (h.lat == null || h.lat < 50.8 || h.lat > 51.1 || h.lng < 6.8 || h.lng > 7.15) { if (h.lat != null) console.warn('Koordinaten außerhalb von Köln, übersprungen:', h.name); return; }
+  if (h.lat == null || (!h.ausflug && (h.lat < 50.8 || h.lat > 51.1 || h.lng < 6.8 || h.lng > 7.15))) { if (h.lat != null) console.warn('Koordinaten außerhalb von Köln, übersprungen:', h.name); return; }
   const el = document.createElement('div');
   el.className = 'glass';
   el.tabIndex = 0;
@@ -65,12 +65,13 @@ data.forEach(h => {
   el.addEventListener('keydown', e => { if (e.key === 'Enter') { open(); render(); } });
   h.el = el; h.gi = el.querySelector('.gi'); h.bd = el.querySelector('.bd');
   new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([h.lng, h.lat]).addTo(map);
-  bounds.extend([h.lng, h.lat]); placed++;
+  if (!h.ausflug) { bounds.extend([h.lng, h.lat]); placed++; }
 });
-if (placed) {
+function fitKoeln(duration) {
   const pad = Math.min(80, Math.round($('#map').clientHeight * 0.2));
-  map.fitBounds(bounds, { padding: { top: pad, bottom: pad, left: 60, right: 60 }, maxZoom: 15, duration: 0 });
+  map.fitBounds(bounds, { padding: { top: pad, bottom: pad, left: 60, right: 60 }, maxZoom: 15, duration });
 }
+if (placed) fitKoeln(0);
 else console.warn('Keine Koordinaten vorhanden. Bitte "npm run geocode" ausführen.');
 
 if (params.has('debug')) {
@@ -182,9 +183,26 @@ function render() {
   try { localStorage.setItem('tour', JSON.stringify(tour)); } catch {}
 }
 
+let inAusflug = false;
+function ausflugUi() {
+  $$('.edge').forEach(e => { e.hidden = inAusflug || !(filter === 'all' || e.dataset.kat === filter); });
+  const bk = $('.backk'); if (bk) bk.hidden = !inAusflug;
+}
+function goAusflug(id) {
+  const h = by[id || (data.find(x => x.ausflug) || {}).id];
+  if (!h || h.lat == null) return;
+  inAusflug = true; popup.remove(); ausflugUi();
+  map.flyTo({ center: [h.lng, h.lat], zoom: 12.5, duration: 2200 });
+  map.once('moveend', () => { if (inAusflug && h.el) h.el.click(); });
+}
+function goKoeln() {
+  inAusflug = false; popup.remove(); ausflugUi();
+  if (placed) fitKoeln(1800);
+}
+
 function applyFilter() {
   $$('.item').forEach(i => { i.hidden = !(filter === 'all' || i.dataset.kat === filter); });
-  $$('.edge').forEach(e => { e.hidden = !(filter === 'all' || e.dataset.kat === filter); });
+  ausflugUi();
   data.forEach(h => { if (h.el) h.el.style.display = (filter === 'all' || h.kat === filter) ? '' : 'none'; });
 }
 
@@ -199,16 +217,10 @@ document.addEventListener('click', e => {
   if (!b) return;
   if (b.dataset.add) { popup.remove(); toggle(b.dataset.add); }
   else if (b.dataset.r) toggle(b.dataset.r);
-  else if (b.dataset.go) {
-    const it = document.querySelector('.item[data-id="' + b.dataset.go + '"]');
-    if (it) {
-      it.hidden = false;
-      const x = it.querySelector('.expand'); x.setAttribute('aria-expanded', 'true'); it.querySelector('.det').hidden = false;
-      it.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  }
+  else if (b.dataset.go) goAusflug(b.dataset.go);
+  else if (b.classList.contains('backk')) goKoeln();
   else if (b.dataset.m) mv(+b.dataset.m, +b.dataset.d);
-  else if (b.dataset.f) { filter = b.dataset.f; $$('[data-f]').forEach(x => x.classList.toggle('on', x === b)); applyFilter(); }
+  else if (b.dataset.f) { filter = b.dataset.f; if (filter === 'a') goAusflug(); else if (inAusflug) goKoeln(); $$('[data-f]').forEach(x => x.classList.toggle('on', x === b)); applyFilter(); }
 });
 $('#clear').onclick = () => { tour = []; render(); };
 
